@@ -61,6 +61,10 @@ final class McpSite
             'pages' => (int) ($db->one('SELECT COUNT(*) AS n FROM pages')['n'] ?? 0),
             'pictures' => (int) ($db->one("SELECT COUNT(*) AS n FROM media WHERE kind = 'picture'")['n'] ?? 0),
             'this_key' => ['writes' => $key['can_write'], 'publishes' => $key['can_publish']],
+            // D-299: whether the site's own translation can run, which translate_pages needs.
+            'ai_translation' => \App\Modules\Ai\AiSettings::ready($db, (string) $this->container->get('config')->get('app.key'))
+                ? 'ready: translate pages with translate_pages'
+                : 'not set up: the owner adds an API key in Settings → AI → Translation before translate_pages can run',
         ];
     }
 
@@ -137,29 +141,39 @@ final class McpSite
      */
     public function addPicture(string $url, string $alt, string $locale): array
     {
-        $locales = array_map(static fn (array $l): string => (string) $l['code'], $this->container->get('locales'));
-        $locale = $locale === '' ? Url::primaryLocale() : $locale;
-        if (!in_array($locale, $locales, true)) {
-            throw new RuntimeException("The site has no language {$locale}; get_site lists them.");
-        }
+        $locale = $this->locale($locale);
         $started = microtime(true);
         /** @var \Closure(string): array{bytes: string, type: string} $fetch */
         $fetch = $this->container->get('mcp_fetch');
         $found = $fetch($url);
         $extension = self::TYPES[$found['type']] ?? throw new RuntimeException('That address is not a picture this site takes (JPEG, PNG, WebP, GIF, AVIF).');
         $name = pathinfo(rawurldecode((string) parse_url($url, PHP_URL_PATH)), PATHINFO_FILENAME);
-        $name = (preg_replace('~[^\pL\pN._-]+~u', '-', $name) ?? '') ?: 'picture';
         $temporary = tempnam((string) $this->container->get('config')->get('app.storage_path'), 'mcp');
         try {
             if ($temporary === false || file_put_contents($temporary, $found['bytes']) === false) {
                 throw new RuntimeException('The site could not write the picture down.');
             }
-            $result = $this->container->get('media_upload')->store($temporary, $name . '.' . $extension);
+
+            return $this->keepPicture($temporary, $name, $extension, $alt, $locale, $started);
         } finally {
             if (is_string($temporary) && is_file($temporary)) {
                 @unlink($temporary);
             }
         }
+    }
+
+    /**
+     * A picture on this server's disk into the library, as an upload is: its sizes made, its
+     * description written, the log told. add_media_from_url's, and an upload's from the owner's
+     * computer (McpUploads, D-303). Refused unless the file is a picture this site takes.
+     *
+     * @return array<string, mixed>
+     */
+    public function keepPicture(string $file, string $name, ?string $extension, string $alt, string $locale, float $started): array
+    {
+        $extension ??= self::TYPES[\App\Modules\Media\MediaFileType::sniff($file)] ?? throw new RuntimeException('That file is not a picture this site takes (JPEG, PNG, WebP, GIF, AVIF).');
+        $name = (preg_replace('~[^\pL\pN._-]+~u', '-', $name) ?? '') ?: 'picture';
+        $result = $this->container->get('media_upload')->store($file, mb_substr($name, 0, 150) . '.' . $extension);
         $id = (int) $result['id'];
         if (!$result['duplicate']) {
             $this->container->get('media_variants')->generate($id, MediaController::budget($started));
@@ -168,10 +182,21 @@ final class McpSite
         if ($alt !== '') {
             MediaMeta::save($this->db(), $id, $locale, mb_substr($alt, 0, 500), '');
         }
-
         $row = $this->container->get('media_library')->find($id);
 
         return ['id' => $id, 'already_there' => $result['duplicate'], 'picture' => $row === null ? null : $this->item($row)];
+    }
+
+    /** A language code from the client, the main one when it gives none; refused when the site has no such. */
+    public function locale(string $locale): string
+    {
+        $locales = array_map(static fn (array $l): string => (string) $l['code'], $this->container->get('locales'));
+        $locale = $locale === '' ? Url::primaryLocale() : $locale;
+        if (!in_array($locale, $locales, true)) {
+            throw new RuntimeException("The site has no language {$locale}; get_site lists them.");
+        }
+
+        return $locale;
     }
 
     /**

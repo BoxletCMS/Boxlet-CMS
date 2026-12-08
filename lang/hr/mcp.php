@@ -3,7 +3,7 @@
 // AI pristup preko MCP-a (PLAN.md O-78).
 return [
     'mcp.title' => 'AI pristup (MCP)',
-    'mcp.intro' => 'Omogućuje AI aplikaciji poput Claudea da čita ovu web-stranicu i piše u nju preko protokola Model Context Protocol: stranice kao nacrte, slike, dizajn setove. Nacrti čekaju da ih vi objavite, dizajn setovi da ih isprobate u Izgledu, i ništa se ne briše. Svaka aplikacija dobiva svoj ključ, koji čita, piše ili i objavljuje.',
+    'mcp.intro' => 'Omogućuje AI aplikaciji poput Claudea da čita ovu web-stranicu i piše u nju preko protokola Model Context Protocol: stranice kao nacrte, slike, dizajn setove. Nacrti čekaju da ih vi objavite, dizajn setovi da ih isprobate u Izgledu. Ništa se ne briše, osim što ključ koji objavljuje zamjenjuje stavke izbornika kad ga spremi; svaka takva promjena vidi se u Aktivnosti. Svaka aplikacija dobiva svoj ključ, koji čita, piše ili i objavljuje.',
     'mcp.endpoint' => 'Adresa na koju se AI aplikacija spaja',
     'mcp.new_key' => 'Ključ „:name“ je izrađen. Kopirajte ga sada: više se neće prikazati, a čuva se samo njegov otisak.',
     'mcp.key' => 'Ključ',
@@ -16,8 +16,8 @@ return [
     'mcp.may' => 'Smije',
     'mcp.may.read' => 'Samo čitati',
     'mcp.may.write' => 'Čitati i pisati nacrte, slike i dizajn setove',
-    'mcp.may.publish' => 'Čitati, pisati nacrte, slike i dizajn setove te objavljivati stranice',
-    'mcp.may_hint' => 'Samo ključ koji smije objavljivati može stranicu objaviti bez vas.',
+    'mcp.may.publish' => 'Čitati, pisati nacrte, slike i dizajn setove, objavljivati stranice te mijenjati izbornike, gumb u zaglavlju i podnožje',
+    'mcp.may_hint' => 'Samo ključ koji smije objavljivati može bez vas objaviti stranicu ili promijeniti izbornike, gumb u zaglavlju i podnožje.',
     'mcp.never' => 'Još nije',
     'mcp.revoked_badge' => 'Opozvan',
     'mcp.revoke' => 'Opozovi',

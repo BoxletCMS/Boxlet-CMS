@@ -497,6 +497,9 @@ $container->set('router', function (Container $c) use ($request, $cache): Router
     // An AI client's calls (O-78): no session, guarded by its key, its Origin and its limit.
     $router->visitorPost('/mcp', [\App\Modules\Mcp\McpController::class, 'handle']);
     $router->get('/mcp', [\App\Modules\Mcp\McpController::class, 'refuse']);
+    // One picture from the owner's computer, to the address start_upload made (D-303): guarded
+    // by that one-time token, its key and its limit, as /mcp is by the key.
+    $router->visitorPost('/mcp/upload/{token:bxu_[0-9a-f]{48}}', [\App\Modules\Mcp\McpUploadController::class, 'store']);
     // The sitemap for a host where public/sitemap.xml cannot be written (D-049).
     // A file from the library, to save (D-126). Registered before the pages, whose nested
     // addresses (D-129) would otherwise be able to claim /download/{id}/{name}; 'download'

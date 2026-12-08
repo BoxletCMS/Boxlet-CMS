@@ -101,9 +101,11 @@ final class Fonts
 
     /**
      * The files of a family, subset => weight label => font-weight value: one file per subset
-     * for a variable font (`wght`, the whole range), one per weight for a static one.
+     * for a variable font (`wght`, the whole range), one per weight for a static one. A
+     * weight's key is an int: PHP makes the numeric string "400" a key 400 (PHPStan 2.2.17
+     * saw what the older one let pass); callers only write it into a file name.
      *
-     * @return array<string, string>
+     * @return array<int|string, string>
      */
     public static function files(string $id): array
     {

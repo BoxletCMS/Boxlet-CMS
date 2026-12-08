@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitc15ec43cbb87e55668616d4e2f0b9067
+class ComposerStaticInit3bd1979dbe1dc81ce12184574258c319
 {
     public static $files = array (
         '6e3fae29631ef280660b3cdad06f25a8' => __DIR__ . '/..' . '/symfony/deprecation-contracts/function.php',
@@ -311,11 +311,15 @@ class ComposerStaticInitc15ec43cbb87e55668616d4e2f0b9067
         'App\\Modules\\Mailer\\ResendTransport' => __DIR__ . '/../..' . '/app/Modules/Mailer/ResendTransport.php',
         'App\\Modules\\Mcp\\McpController' => __DIR__ . '/../..' . '/app/Modules/Mcp/McpController.php',
         'App\\Modules\\Mcp\\McpKeys' => __DIR__ . '/../..' . '/app/Modules/Mcp/McpKeys.php',
+        'App\\Modules\\Mcp\\McpNavigation' => __DIR__ . '/../..' . '/app/Modules/Mcp/McpNavigation.php',
         'App\\Modules\\Mcp\\McpPages' => __DIR__ . '/../..' . '/app/Modules/Mcp/McpPages.php',
         'App\\Modules\\Mcp\\McpServer' => __DIR__ . '/../..' . '/app/Modules/Mcp/McpServer.php',
         'App\\Modules\\Mcp\\McpSettingsController' => __DIR__ . '/../..' . '/app/Modules/Mcp/McpSettingsController.php',
         'App\\Modules\\Mcp\\McpSite' => __DIR__ . '/../..' . '/app/Modules/Mcp/McpSite.php',
         'App\\Modules\\Mcp\\McpTools' => __DIR__ . '/../..' . '/app/Modules/Mcp/McpTools.php',
+        'App\\Modules\\Mcp\\McpTranslate' => __DIR__ . '/../..' . '/app/Modules/Mcp/McpTranslate.php',
+        'App\\Modules\\Mcp\\McpUploadController' => __DIR__ . '/../..' . '/app/Modules/Mcp/McpUploadController.php',
+        'App\\Modules\\Mcp\\McpUploads' => __DIR__ . '/../..' . '/app/Modules/Mcp/McpUploads.php',
         'App\\Modules\\Media\\DownloadController' => __DIR__ . '/../..' . '/app/Modules/Media/DownloadController.php',
         'App\\Modules\\Media\\EmbedPoster' => __DIR__ . '/../..' . '/app/Modules/Media/EmbedPoster.php',
         'App\\Modules\\Media\\MediaAlt' => __DIR__ . '/../..' . '/app/Modules/Media/MediaAlt.php',
@@ -987,6 +991,7 @@ class ComposerStaticInitc15ec43cbb87e55668616d4e2f0b9067
         'Symfony\\Component\\Mime\\Test\\Constraint\\EmailTextBodyContains' => __DIR__ . '/..' . '/symfony/mime/Test/Constraint/EmailTextBodyContains.php',
         'Symfony\\Contracts\\EventDispatcher\\Event' => __DIR__ . '/..' . '/symfony/event-dispatcher-contracts/Event.php',
         'Symfony\\Contracts\\EventDispatcher\\EventDispatcherInterface' => __DIR__ . '/..' . '/symfony/event-dispatcher-contracts/EventDispatcherInterface.php',
+        'Symfony\\Contracts\\EventDispatcher\\ListenerIntrospectionInterface' => __DIR__ . '/..' . '/symfony/event-dispatcher-contracts/ListenerIntrospectionInterface.php',
         'Symfony\\Contracts\\Service\\Attribute\\Required' => __DIR__ . '/..' . '/symfony/service-contracts/Attribute/Required.php',
         'Symfony\\Contracts\\Service\\Attribute\\SubscribedService' => __DIR__ . '/..' . '/symfony/service-contracts/Attribute/SubscribedService.php',
         'Symfony\\Contracts\\Service\\ContainerAwareInterface' => __DIR__ . '/..' . '/symfony/service-contracts/ContainerAwareInterface.php',
@@ -998,6 +1003,7 @@ class ComposerStaticInitc15ec43cbb87e55668616d4e2f0b9067
         'Symfony\\Contracts\\Service\\ServiceProviderInterface' => __DIR__ . '/..' . '/symfony/service-contracts/ServiceProviderInterface.php',
         'Symfony\\Contracts\\Service\\ServiceSubscriberInterface' => __DIR__ . '/..' . '/symfony/service-contracts/ServiceSubscriberInterface.php',
         'Symfony\\Contracts\\Service\\ServiceSubscriberTrait' => __DIR__ . '/..' . '/symfony/service-contracts/ServiceSubscriberTrait.php',
+        'Symfony\\Contracts\\Service\\ShutdownInterface' => __DIR__ . '/..' . '/symfony/service-contracts/ShutdownInterface.php',
         'Symfony\\Polyfill\\Ctype\\Ctype' => __DIR__ . '/..' . '/symfony/polyfill-ctype/Ctype.php',
         'Symfony\\Polyfill\\Intl\\Idn\\Idn' => __DIR__ . '/..' . '/symfony/polyfill-intl-idn/Idn.php',
         'Symfony\\Polyfill\\Intl\\Idn\\Info' => __DIR__ . '/..' . '/symfony/polyfill-intl-idn/Info.php',
@@ -1014,9 +1020,9 @@ class ComposerStaticInitc15ec43cbb87e55668616d4e2f0b9067
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitc15ec43cbb87e55668616d4e2f0b9067::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitc15ec43cbb87e55668616d4e2f0b9067::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitc15ec43cbb87e55668616d4e2f0b9067::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit3bd1979dbe1dc81ce12184574258c319::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit3bd1979dbe1dc81ce12184574258c319::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit3bd1979dbe1dc81ce12184574258c319::$classMap;
 
         }, null, ClassLoader::class);
     }

@@ -3,7 +3,7 @@
 // AI access over MCP (PLAN.md O-78).
 return [
     'mcp.title' => 'AI access (MCP)',
-    'mcp.intro' => 'Lets an AI app such as Claude read this site and write to it through the Model Context Protocol: pages as drafts, pictures, design sets. Drafts wait for you to publish them, design sets for you to try them in Appearance, and nothing is deleted. Each app gets its own key, which reads, writes, or also publishes.',
+    'mcp.intro' => 'Lets an AI app such as Claude read this site and write to it through the Model Context Protocol: pages as drafts, pictures, design sets. Drafts wait for you to publish them, design sets for you to try them in Appearance. Nothing is deleted, except that a key that publishes replaces a menu’s items when it saves the menu; each such change is in the activity log. Each app gets its own key, which reads, writes, or also publishes.',
     'mcp.endpoint' => 'The address an AI app connects to',
     'mcp.new_key' => 'The key “:name” is made. Copy it now: it is not shown again, and only its fingerprint is kept.',
     'mcp.key' => 'Key',
@@ -16,8 +16,8 @@ return [
     'mcp.may' => 'It may',
     'mcp.may.read' => 'Read only',
     'mcp.may.write' => 'Read, and write drafts, pictures and design sets',
-    'mcp.may.publish' => 'Read, write drafts, pictures and design sets, and publish pages',
-    'mcp.may_hint' => 'Only a key that publishes may put a page live without you.',
+    'mcp.may.publish' => 'Read, write drafts, pictures and design sets, publish pages, and change the menus, the header’s button and the footer',
+    'mcp.may_hint' => 'Only a key that publishes may put a page live, or change the menus, the header’s button and the footer, without you.',
     'mcp.never' => 'Not yet',
     'mcp.revoked_badge' => 'Revoked',
     'mcp.revoke' => 'Revoke',

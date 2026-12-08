@@ -222,13 +222,16 @@ It gets there by leaving things out, and by keeping what it can:
 - **Claude and other AI apps can work on your site** through the Model Context Protocol. Make a
   key in Settings → AI → AI access and connect: for Claude Code it is one line, shown with the
   key.
-- **They read** your pages, block by block, your pictures and your design; **they write**
-  pages as drafts, pictures fetched from an address, and design sets for you to try in
-  Appearance.
-- **You stay in charge.** Every change waits for you: a draft until you publish it, a design
-  until you apply it. Nothing is deleted and every change is in the activity log. Each key is
-  made to read only, to write drafts, or to publish as well, so each app has only what you
-  gave it.
+- **They read** your pages, block by block, your pictures, your menus, header and footer, and
+  your design; **they write** pages as drafts, pictures fetched from an address or sent from
+  the computer they run on, and design sets for you to try in Appearance. Asked to translate,
+  they use Boxlet's own AI translation, so each page is linked to its original as its
+  translation, menus and forms included.
+- **You stay in charge.** A page waits as a draft until you publish it, a design until you
+  apply it. Each key is made to read only, to write drafts, or to publish as well; only a key
+  that publishes may put a page live or change the menus, the header's button and the footer,
+  which have no draft. Nothing is deleted, except that such a key replaces a menu's items when
+  it saves the menu, and every change is in the activity log.
 - **Runs on ordinary hosting.** No long-running connection: each call is one request, so
   shared hosting serves it like any page.
 
