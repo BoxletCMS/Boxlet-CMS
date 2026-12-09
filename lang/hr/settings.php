@@ -43,6 +43,7 @@ return [
     'settings.picture_gone' => 'Jedna od odabranih slika više nije u biblioteci, pa je to polje ispražnjeno.',
     'settings.tab.maintenance' => 'Održavanje',
     'settings.tab.ai' => 'AI',
+    'settings.tab.forms' => 'Forme',
     'settings.ai.tabs' => 'AI postavke',
     'settings.ai.translation' => 'Prijevod',
     'settings.ai.access' => 'AI pristup (MCP)',

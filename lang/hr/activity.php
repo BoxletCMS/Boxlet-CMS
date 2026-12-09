@@ -78,6 +78,8 @@ return [
     'activity.snippet.created' => 'Dodan isječak „:name“',
     'activity.snippet.saved' => 'Uređen isječak „:name“',
     'activity.snippet.deleted' => 'Obrisan isječak „:name“',
+    'activity.snippet.ai_created' => 'AI klijent dodao je isječak „:name“',
+    'activity.snippet.ai_saved' => 'AI klijent uredio je isječak „:name“',
 
     'activity.form.created' => 'Izrađen obrazac „:name“',
     'activity.form.saved' => 'Uređen obrazac „:name“',
@@ -107,6 +109,8 @@ return [
     'activity.settings.mcp_key_created' => 'Izrađen ključ za AI pristup „:name“',
     'activity.settings.mcp_key_revoked' => 'Opozvan ključ za AI pristup „:name“',
     'activity.settings.mail_saved' => 'Spremljene postavke slanja e-pošte',
+    'activity.settings.turnstile_on' => 'Uključen Cloudflare Turnstile za forme',
+    'activity.settings.turnstile_off' => 'Spremljene postavke Turnstilea za forme, isključen',
     'activity.settings.ai_saved' => 'Spremljene postavke AI prijevoda',
     'activity.settings.language_added' => 'Dodan jezik :name',
     'activity.settings.language_on' => 'Uključen jezik :name',

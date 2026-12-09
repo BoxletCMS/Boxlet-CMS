@@ -76,6 +76,8 @@ return [
     'activity.snippet.created' => 'Added the snippet “:name”',
     'activity.snippet.saved' => 'Edited the snippet “:name”',
     'activity.snippet.deleted' => 'Deleted the snippet “:name”',
+    'activity.snippet.ai_created' => 'An AI client added the snippet “:name”',
+    'activity.snippet.ai_saved' => 'An AI client edited the snippet “:name”',
 
     'activity.form.created' => 'Created the form “:name”',
     'activity.form.saved' => 'Edited the form “:name”',
@@ -105,6 +107,8 @@ return [
     'activity.settings.mcp_key_created' => 'Made the AI access key “:name”',
     'activity.settings.mcp_key_revoked' => 'Revoked the AI access key “:name”',
     'activity.settings.mail_saved' => 'Saved how the site sends mail',
+    'activity.settings.turnstile_on' => 'Switched Cloudflare Turnstile on for the forms',
+    'activity.settings.turnstile_off' => 'Saved the forms’ Turnstile settings, switched off',
     'activity.settings.ai_saved' => 'Saved the AI translation settings',
     'activity.settings.language_added' => 'Added :name',
     'activity.settings.language_on' => 'Switched :name on',

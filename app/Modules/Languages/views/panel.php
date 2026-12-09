@@ -1,6 +1,7 @@
 <?php
 
 use App\Support\Url;
+use App\Modules\Languages\Locales;
 
 /**
  * The Languages panel on the Settings screen (PLAN.md D-043), with forms of its own: it
@@ -97,8 +98,22 @@ $firstOther = $others === [] ? '' : $others[0]['code'];
                     <div class="language-add-row">
                         <select id="language-code" name="code" aria-describedby="language-code-hint" required>
                             <option value="" selected disabled><?= e(t('languages.choose')) ?></option>
-<?php foreach ($addable as $code => $name): ?>
-                            <option value="<?= e($code) ?>"><?= e($name) ?> (<?= e($code) ?>)</option>
+<?php
+    // Those Boxlet carries the visitor's words in first (D-306), marked; then the rest. Each
+    // group keeps the list's own order.
+    $groups = ['languages.group_included' => [], 'languages.group_other' => []];
+    foreach ($addable as $code => $name) {
+        $groups[Locales::included($code) ? 'languages.group_included' : 'languages.group_other'][$code] = $name;
+    }
+?>
+<?php foreach ($groups as $group => $members): ?>
+<?php if ($members !== []): ?>
+                            <optgroup label="<?= e(t($group)) ?>">
+<?php foreach ($members as $code => $name): ?>
+                                <option value="<?= e($code) ?>"><?= e($name) ?> (<?= e($code) ?>)<?= $group === 'languages.group_included' ? ' · ' . e(t('languages.included')) : '' ?></option>
+<?php endforeach; ?>
+                            </optgroup>
+<?php endif; ?>
 <?php endforeach; ?>
                         </select>
                         <button type="submit" class="button button-secondary"><?= e(t('languages.add')) ?></button>

@@ -10,6 +10,7 @@ return [
     'llms.off_now' => 'Datoteka llms.txt trenutačno ne postoji.',
     'llms.owners_own' => 'Na ovoj web-stranici već postoji vaša vlastita datoteka llms.txt, bez Boxletove oznake. Boxlet je ostavlja kakva jest.',
     'llms.save' => 'Spremi',
+    'llms.charset' => 'Ako se slova poput č ili crtica — u datoteci llms.txt prikazuju kao čudni znakovi, web-poslužitelj ne javlja da je datoteka u UTF-8. Na nginxu dodajte ovaj redak u server blok web-stranice (u CloudPanelu: Vhost web-stranice) ili zamolite pružatelja hostinga da to učini:',
     'llms.turned_on' => 'Datoteka llms.txt je zapisana.',
     'llms.turned_off' => 'Datoteka llms.txt je isključena i uklonjena.',
 ];

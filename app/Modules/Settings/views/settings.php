@@ -8,7 +8,7 @@ use App\Support\Url;
  * through SettingsController::render(). The owner, 2026-10-24: one long page of anchors was
  * confusing, and the AI settings were in three places; AI is now one tab of three.
  *
- * @var string $tab general, maintenance, languages, mail, ai or account
+ * @var string $tab general, maintenance, languages, mail, forms, ai or account
  * @var string|null $notice
  * @var string $title
  * @var string $csrf
@@ -34,6 +34,7 @@ $tabs = [
     'maintenance' => [Url::admin('settings', 'maintenance'), t('settings.tab.maintenance')],
     'languages' => [Url::admin('settings', 'languages'), t('languages.title')],
     'mail' => [Url::admin('settings', 'mail'), t('mail.title')],
+    'forms' => [Url::admin('settings', 'forms'), t('settings.tab.forms')],
     'ai' => [Url::admin('settings', 'ai'), t('settings.tab.ai')],
     'account' => [Url::admin('settings', 'account'), t('account.title')],
 ];

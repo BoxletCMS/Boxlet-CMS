@@ -222,15 +222,15 @@ It gets there by leaving things out, and by keeping what it can:
 - **Claude and other AI apps can work on your site** through the Model Context Protocol. Make a
   key in Settings → AI → AI access and connect: for Claude Code it is one line, shown with the
   key.
-- **They read** your pages, block by block, your pictures, your menus, header and footer, and
-  your design; **they write** pages as drafts, pictures fetched from an address or sent from
+- **They read** your pages, block by block, your pictures, your menus, header and footer, your
+  snippets and your design; **they write** pages as drafts, pictures fetched from an address or sent from
   the computer they run on, and design sets for you to try in Appearance. Asked to translate,
   they use Boxlet's own AI translation, so each page is linked to its original as its
   translation, menus and forms included.
 - **You stay in charge.** A page waits as a draft until you publish it, a design until you
   apply it. Each key is made to read only, to write drafts, or to publish as well; only a key
-  that publishes may put a page live or change the menus, the header's button and the footer,
-  which have no draft. Nothing is deleted, except that such a key replaces a menu's items when
+  that publishes may put a page live or change the menus, the header's button, the footer and
+  the snippets, which have no draft. Nothing is deleted, except that such a key replaces a menu's items when
   it saves the menu, and every change is in the activity log.
 - **Runs on ordinary hosting.** No long-running connection: each call is one request, so
   shared hosting serves it like any page.
@@ -244,7 +244,10 @@ It gets there by leaving things out, and by keeping what it can:
   be.
 - **Messages sent on to a web address (a webhook)**, signed JSON for Zapier, Make, n8n or your
   own code. One the address does not take is kept until you send it again.
-- **Spam protection with no CAPTCHA:** a hidden field, a timing check and a per-sender limit.
+- **Spam protection with no CAPTCHA:** a hidden field, a timing check and a per-sender limit,
+  always on. **Cloudflare Turnstile** as well, if you want it: switched on for every form in
+  Settings → Forms with the two keys Cloudflare gives you. It sends a visitor's details to
+  Cloudflare, so it is off until you choose it.
 - **Email through SMTP, [Resend](https://resend.com), [Brevo](https://www.brevo.com) or
   [Mailgun](https://www.mailgun.com)**, whose web APIs still work on hosts that block SMTP.
   A test button tells you it works before a client finds out it doesn't.
@@ -271,7 +274,9 @@ It gets there by leaving things out, and by keeping what it can:
 
 - PHP 8.1 or newer, with pdo, mbstring, fileinfo, json and session
 - MySQL or MariaDB (recommended), or SQLite for a small single site
-- Apache with `mod_rewrite` (which is what cPanel runs), or nginx
+- Apache with `mod_rewrite` (which is what cPanel runs), or nginx. On nginx, put
+  `charset utf-8;` in the site's `server` block, or `llms.txt` shows letters such as č as
+  odd characters (Boxlet's `.htaccess` does this for Apache).
 - Imagick for AVIF. Without it Boxlet uses GD and serves WebP.
 
 That's ordinary shared hosting. The installer checks all of it, and names anything that's

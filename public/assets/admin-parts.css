@@ -294,3 +294,57 @@
 .admin .row-menu-list .row-menu-danger {
   color: var(--ui-danger);
 }
+
+/* A panel folded to its title (D-306): a <details> whose summary is the panel's heading,
+   with a chevron that is always drawn, so it reads as something to open at rest. Used where
+   a panel is a second way of doing something, as Updates' "From a file". */
+.panel-fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-3);
+  margin: calc(-1 * var(--ui-2));
+  padding: var(--ui-2);
+  border-radius: var(--ui-radius-m);
+  list-style: none;
+  cursor: pointer;
+}
+
+.panel-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.panel-fold > summary h2 {
+  margin: 0;
+}
+
+/* The body is one block of its own: a closed <details> keeps its hidden content as a grid
+   item, which a gap on the panel would space out. The space is given only when it opens. */
+.panel-fold[open] > summary {
+  margin-block-end: var(--ui-3);
+}
+
+.panel-fold > summary .icon {
+  flex: none;
+  color: var(--ui-ink-muted);
+  transition: transform 0.15s ease;
+}
+
+.panel-fold > summary:hover .icon {
+  color: var(--ui-ink);
+}
+
+.panel-fold > summary:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-ring);
+}
+
+.panel-fold[open] > summary .icon {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-fold > summary .icon {
+    transition: none;
+  }
+}

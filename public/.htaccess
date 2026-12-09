@@ -41,6 +41,13 @@ DirectoryIndex index.php
     ErrorDocument 404 /index.php
 </IfModule>
 
+# TEXT FILES ARE UTF-8 (D-307). llms.txt and robots.txt are served from disk, and Apache's
+# own text/plain names no charset, so a browser read "Početna" as "PoÄetna" and an HTTP library
+# may too. Needs mod_mime, which every Apache has.
+<IfModule mod_mime.c>
+    AddCharset UTF-8 .txt
+</IfModule>
+
 # An SVG logo opened on its own, as a page of this site, may run nothing (D-142). It is
 # cleaned on upload and drawn as an <img>, where a browser runs nothing anyway; this is the
 # third line, for the address typed or linked straight to the file. Needs mod_headers.

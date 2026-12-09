@@ -13,6 +13,7 @@ use App\Support\Url;
  * @var array{done: int, total: int}|null $geoDownload a database part-way down (D-055)
  * @var string|null $geoKind which one: 'city' or 'country' (D-237)
  * @var array{text: string, error: bool}|null $geoNotice what the last geo action said (D-237)
+ * @var string $geoInUse the sentence naming the database in use, its date as the admin writes one (D-306)
  * @var string $uploadLimit the largest file this server accepts, as php.ini says it
  * @var string $trustedProxies the addresses that may speak for a visitor, one per line
  * @var array<string, array{language: string, text: string}> $privacy the suggested policy text, by language
@@ -112,7 +113,7 @@ use App\Support\Url;
                       data-geo-words="<?= e((string) json_encode(['finding' => t('stats.geo_finding'), 'unpacking' => t('stats.geo_unpacking'), 'retrying' => t('stats.geo_retrying'), 'lost' => t('stats.geo_lost')], JSON_UNESCAPED_UNICODE)) ?>"<?= $running ? ' data-geo-running' : '' ?>>
                 <legend><?= e(t('stats.geo_title')) ?></legend>
                 <p class="hint"><?= e(t('stats.geo_intro')) ?></p>
-                <p data-geo-in-use><?= e($geo === null ? t('stats.geo_none') : t('stats.geo_in_use', ['date' => $geo['built']]) . ' ' . t($geo['cities'] ? 'stats.geo_kind_city' : 'stats.geo_kind_country')) ?></p>
+                <p data-geo-in-use><?= e($geoInUse) ?></p>
 <?php if ($geoNotice !== null): ?>
                 <p class="notice <?= $geoNotice['error'] ? 'notice-error' : 'notice-success' ?>" role="<?= $geoNotice['error'] ? 'alert' : 'status' ?>" data-geo-notice><?= e($geoNotice['text']) ?></p>
 <?php endif; ?>

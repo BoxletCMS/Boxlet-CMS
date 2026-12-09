@@ -27,8 +27,12 @@ final class PageCache
 
     private const SKIPPED = ['admin', 'form', 'download', 'install.php', '_boxlet', 'sitemap'];
 
-    /** POSTs to the admin that change nothing a visitor sees: logging in and out, the admin's theme. */
-    private const NOT_CHANGES = ['login', 'logout', 'forgot', 'reset', 'theme'];
+    /**
+     * POSTs to the admin that change nothing a visitor sees: logging in and out, the admin's
+     * theme; and one kept page let go (D-306), which a visitor then gets made afresh, the same.
+     * Emptying every page on that one would make "remove this one" mean "remove them all".
+     */
+    private const NOT_CHANGES = ['login', 'logout', 'forgot', 'reset', 'theme', 'cache'];
 
     private static string $directory = '';
 
@@ -104,6 +108,9 @@ final class PageCache
             return; // an unwritable cache is no cache, never an error for a visitor
         }
         $file = self::file($server);
+        // The address beside the page, for the owner's list (D-306): the page's own name is a
+        // hash, which says nothing. Written first, so a page listed always has it.
+        @file_put_contents(substr($file, 0, -5) . '.txt', self::key($server));
         if (@file_put_contents($file . '.' . getmypid(), $body) !== false) {
             @rename($file . '.' . getmypid(), $file);
         }
@@ -116,9 +123,47 @@ final class PageCache
         if (self::$directory === '') {
             return;
         }
-        foreach (glob(self::$directory . '/*.html') ?: [] as $file) {
+        // Two globs, not GLOB_BRACE: that flag is missing from PHP built on some C libraries.
+        foreach (array_merge(glob(self::$directory . '/*.html') ?: [], glob(self::$directory . '/*.txt') ?: []) as $file) {
             @unlink($file);
         }
+    }
+
+    /**
+     * The pages kept now that would be handed out, newest first (D-306): each by its file's
+     * name, its address, and when it was kept. One kept before addresses were written beside
+     * the pages has '' for its address.
+     *
+     * @return list<array{id: string, address: string, kept: int}>
+     */
+    public static function kept(): array
+    {
+        $kept = [];
+        if (self::$directory === '') {
+            return $kept;
+        }
+        $now = time();
+        foreach (glob(self::$directory . '/*.html') ?: [] as $file) {
+            $modified = (int) @filemtime($file);
+            if ($modified === 0 || $modified < $now - self::MAX_AGE || self::newYearSince($modified, $now)) {
+                continue; // no longer handed out: made afresh on its next visit
+            }
+            $address = @file_get_contents(substr($file, 0, -5) . '.txt');
+            $kept[] = ['id' => basename($file, '.html'), 'address' => is_string($address) ? trim($address) : '', 'kept' => $modified];
+        }
+        usort($kept, static fn (array $a, array $b): int => [$b['kept'], $a['address']] <=> [$a['kept'], $b['address']]);
+
+        return $kept;
+    }
+
+    /** One kept page let go, by the name kept() gave it; a name that is not one does nothing. */
+    public static function forget(string $id): void
+    {
+        if (self::$directory === '' || preg_match('~^[0-9a-f]{40}$~', $id) !== 1) {
+            return;
+        }
+        @unlink(self::$directory . '/' . $id . '.html');
+        @unlink(self::$directory . '/' . $id . '.txt');
     }
 
     /** How many pages are kept now. */
@@ -176,10 +221,19 @@ final class PageCache
      */
     private static function file(array $server): string
     {
-        $https = strtolower((string) ($server['HTTPS'] ?? 'off')) !== 'off' && ($server['HTTPS'] ?? '') !== '';
-        $key = ($https ? 'https' : 'http') . '://' . strtolower((string) ($server['HTTP_HOST'] ?? ''))
-            . (string) parse_url((string) ($server['REQUEST_URI'] ?? '/'), PHP_URL_PATH);
+        return self::$directory . '/' . sha1(self::key($server)) . '.html';
+    }
 
-        return self::$directory . '/' . sha1($key) . '.html';
+    /**
+     * The address a page is kept under: scheme, host and path.
+     *
+     * @param array<string, mixed> $server
+     */
+    private static function key(array $server): string
+    {
+        $https = strtolower((string) ($server['HTTPS'] ?? 'off')) !== 'off' && ($server['HTTPS'] ?? '') !== '';
+
+        return ($https ? 'https' : 'http') . '://' . strtolower((string) ($server['HTTP_HOST'] ?? ''))
+            . (string) parse_url((string) ($server['REQUEST_URI'] ?? '/'), PHP_URL_PATH);
     }
 }

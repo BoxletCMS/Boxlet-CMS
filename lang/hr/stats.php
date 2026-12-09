@@ -145,6 +145,9 @@ return [
     'stats.geo_upload_button' => 'Učitaj bazu',
     'stats.geo_installed' => 'Baza država je u upotrebi. Uz posjete se od sada prikazuje država.',
     'stats.geo_installed_city' => 'Baza gradova je u upotrebi. Uz posjete se od sada prikazuje država, a regija i grad ondje gdje ih brojite.',
+    // D-306: koja je to baza, po danu kad ju je DB-IP izradio, i je li ista koja je već u upotrebi.
+    'stats.geo_version' => 'To je DB-IP-ova baza od :date.',
+    'stats.geo_version_same' => 'Novije još nema: i dalje je u upotrebi DB-IP-ova baza od :date. DB-IP objavljuje novu svaki mjesec.',
     'stats.geo_download_failed' => 'Baza država nije se mogla preuzeti (:reason). Umjesto toga možete je učitati sami.',
     'stats.geo_not_a_database' => 'Ta datoteka nije baza država koju Boxlet može čitati.',
     'stats.geo_not_saved' => 'Baza država nije se mogla spremiti: u mapu storage nije moguće pisati.',

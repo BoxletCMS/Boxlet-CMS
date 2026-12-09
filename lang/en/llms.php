@@ -10,6 +10,7 @@ return [
     'llms.off_now' => 'There is no llms.txt now.',
     'llms.owners_own' => 'This site has an llms.txt of your own, without Boxlet’s mark. Boxlet leaves it as it is.',
     'llms.save' => 'Save',
+    'llms.charset' => 'If letters such as č or a dash — show as odd characters when you open llms.txt, the web server is not saying the file is UTF-8. On nginx, add this line to the site’s server block (in CloudPanel: the site’s Vhost), or ask your host to:',
     'llms.turned_on' => 'llms.txt is written.',
     'llms.turned_off' => 'llms.txt is switched off and removed.',
 ];

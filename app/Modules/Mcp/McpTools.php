@@ -12,11 +12,11 @@ use Throwable;
  * and never applied, "po tvojoj preporuki").
  *
  * Reading: the site, its pages and each page's document, the block types, the pictures, the
- * design and the design set format. Writing, with a key that writes: a new page, a page's
+ * design and the design set format, the menus, header and footer, and the snippets (D-306). Writing, with a key that writes: a new page, a page's
  * document saved as its DRAFT, a picture fetched into the library or sent from the client's own
  * computer, a design set kept for the owner to try. With a key that publishes: a page published,
- * and the menus, the header's menu and button and the footer changed (D-303), none of which has
- * a draft. A menu saved again has its items replaced; nothing else is deleted.
+ * and the menus, the header's menu and button and the footer changed (D-303), and snippets made
+ * or changed (D-306), none of which has a draft. A menu saved again has its items replaced; nothing else is deleted.
  *
  * The tools a key may use are the ones listed to it (the protocol lets the list follow the
  * credentials), so a model is never offered what it would be refused.
@@ -57,6 +57,8 @@ final class McpTools
             self::tool('get_design', 'The design', 'The design the site is published with, as a boxlet-design-set file; the characters it could start from; and the designs saved in its library, by_ai for one an AI client kept.', self::EMPTY, $read),
             self::tool('get_design_set_schema', 'Design set format', 'The JSON Schema of a boxlet-design-set file: every key a design may hold and every value it may take.', self::EMPTY, $read),
             // D-303: menus, the header's menu and button, the footer.
+            // D-306: the snippets, as the owner's Snippets screen lists them.
+            self::tool('get_snippets', 'Snippets', 'Every snippet: its name, the tag that places it in a page\'s rich text ({{snippet:name}}) and its words in each language.', self::EMPTY, $read),
             self::tool('get_navigation', 'Menus, header and footer', 'Every language\'s menus with their items (label, page_id or url, one level of children); the menu the header shows and each footer column\'s; per language the header\'s button and the footer\'s columns and small print.', self::EMPTY, $read),
         ];
         if ($key['can_write']) {
@@ -84,6 +86,7 @@ final class McpTools
                     'footer_columns' => ['type' => 'array', 'maxItems' => 3, 'items' => ['type' => 'object', 'properties' => ['title' => ['type' => 'string'], 'text' => ['type' => 'string']]]],
                     'small_print' => ['type' => 'string'],
                 ], 'additionalProperties' => false], ['readOnlyHint' => false, 'destructiveHint' => true, 'openWorldHint' => false]);
+                $tools[] = self::tool('save_snippet', 'Make or change a snippet', 'Makes the snippet of this name, or changes its words in the languages given; the others keep theirs. Shown at once on every page whose rich text has its tag. A name is lower case letters, digits and hyphens, and never changes. Words are short inline HTML: strong, em, a, br.', self::object(['name' => ['type' => 'string'], 'values' => ['type' => 'object', 'additionalProperties' => ['type' => 'string'], 'description' => 'Language code => words']], ['name', 'values']), ['readOnlyHint' => false, 'destructiveHint' => true, 'openWorldHint' => false]);
                 $tools[] = self::tool('publish_page', 'Publish a page', 'Publishes the page\'s draft, or the page as it is. Allowed by the owner for this key.', self::object(['id' => ['type' => 'integer']], ['id']), ['readOnlyHint' => false, 'destructiveHint' => true, 'openWorldHint' => false]);
             }
         }
@@ -128,6 +131,8 @@ final class McpTools
                 'create_design_set' => $site->keepDesignSet($arguments['set'] ?? null),
                 'translate_pages' => (new McpTranslate($this->container))->pages($arguments),
                 'get_navigation' => (new McpNavigation($this->container))->read(),
+                'get_snippets' => (new McpSnippets($this->container))->read(),
+                'save_snippet' => (new McpSnippets($this->container))->save($arguments),
                 'save_menu' => (new McpNavigation($this->container))->saveMenu($arguments),
                 'set_header_footer' => (new McpNavigation($this->container))->saveChrome($arguments),
                 'start_upload' => McpUploads::offer($this->container, $key, self::text($arguments, 'filename'), self::text($arguments, 'alt'), self::text($arguments, 'locale')),

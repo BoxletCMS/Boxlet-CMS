@@ -19,7 +19,7 @@ use App\Support\Url;
  * request).
  *
  * @phpstan-import-type FormRow from Form
- * @phpstan-type Drawn array{form: FormRow, action: string, token: string, page: int|null, sent: bool, errors: array<string, string>, old: array<string, string>, notice: string}
+ * @phpstan-type Drawn array{form: FormRow, action: string, token: string, page: int|null, sent: bool, errors: array<string, string>, old: array<string, string>, notice: string, turnstile: string, turnstile_script: bool}
  */
 final class FormBlocks
 {
@@ -37,6 +37,8 @@ final class FormBlocks
             }
         }
         $drawn = [];
+        // Turnstile's site key where the owner switched it on (D-306), '' where not; read once.
+        $turnstile = $ids === [] ? '' : Turnstile::siteKey($db, $appKey);
         foreach (array_keys($ids) as $id) {
             $form = Form::find($db, $id);
             if ($form === null || $form['locale'] !== $locale) {
@@ -52,6 +54,9 @@ final class FormBlocks
                 'errors' => $state['errors'],
                 'old' => $state['old'],
                 'notice' => $state['notice'],
+                'turnstile' => $turnstile,
+                // Cloudflare's script once a page, with its first form: loaded twice, it warns.
+                'turnstile_script' => $turnstile !== '' && $drawn === [],
             ];
         }
 

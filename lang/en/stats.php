@@ -141,6 +141,9 @@ return [
     'stats.geo_upload_button' => 'Upload the database',
     'stats.geo_installed' => 'The country database is in use. Visits from now on show their country.',
     'stats.geo_installed_city' => 'The city database is in use. Visits from now on show their country, and their region and city where you count those.',
+    // D-306: which database it is, by the day DB-IP built it, and whether it is the one already in use.
+    'stats.geo_version' => 'It is DB-IP\'s database of :date.',
+    'stats.geo_version_same' => 'Nothing newer yet: DB-IP\'s database of :date is still the one in use. DB-IP publishes a new one each month.',
     'stats.geo_download_failed' => 'The country database could not be downloaded (:reason). You can upload it yourself instead.',
     'stats.geo_not_a_database' => 'That file is not a country database Boxlet can read.',
     'stats.geo_not_saved' => 'The country database could not be saved: the storage folder is not writable.',

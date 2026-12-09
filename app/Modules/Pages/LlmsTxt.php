@@ -138,6 +138,22 @@ final class LlmsTxt
         return is_file($file) && !str_contains((string) file_get_contents($file), self::MARK);
     }
 
+    /**
+     * Whether the Settings panel should give the nginx line (D-307): the file holds a letter
+     * past ASCII (č, ü, —), which a server naming no charset has read as Windows-1252, and the
+     * server is not one Boxlet's .htaccess already tells (Apache, LiteSpeed). A server that does
+     * not say what it is gets the line too: it costs a sentence, a wrong guess costs the letters.
+     */
+    public static function needsCharsetLine(string $publicPath, string $software): bool
+    {
+        $file = $publicPath . '/llms.txt';
+        if (!is_file($file) || preg_match('~[^\x00-\x7F]~', (string) file_get_contents($file)) !== 1) {
+            return false;
+        }
+
+        return preg_match('~apache|litespeed~i', $software) !== 1;
+    }
+
     /** One line: what an owner typed may hold line breaks, which would end the list item. */
     private static function line(string $text): string
     {

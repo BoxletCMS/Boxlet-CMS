@@ -12,4 +12,13 @@ return [
     'cache.cleared' => 'Spremljene stranice su obrisane.',
     'cache.turned_on' => 'Privremena memorija stranica je uključena.',
     'cache.turned_off' => 'Privremena memorija stranica je isključena.',
+    // D-306: koje su stranice spremljene, svaka se može ukloniti zasebno.
+    'cache.list' => 'Trenutačno spremljene stranice',
+    'cache.col.page' => 'Stranica',
+    'cache.col.kept' => 'Spremljena',
+    'cache.col.actions' => 'Radnje',
+    'cache.forget' => 'Ukloni',
+    'cache.address_unknown' => 'Stranica spremljena prije nego što se bilježila adresa',
+    'cache.forgotten' => 'Spremljena kopija stranice :address je uklonjena. Sljedeći posjetitelj dobit će stranicu iznova izrađenu.',
+    'cache.forgotten_one' => 'Spremljena stranica je uklonjena. Sljedeći posjetitelj dobit će je iznova izrađenu.',
 ];

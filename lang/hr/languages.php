@@ -25,7 +25,11 @@ return [
     'languages.add_label' => 'Novi jezik',
     'languages.add' => 'Dodaj jezik',
     'languages.choose' => 'Odaberite jezik…',
-    'languages.add_hint' => 'Svaki je jezik naveden svojim izvornim nazivom. Kad ga dodate, na njega možete prevoditi stranice i dati mu vlastite izbornike.',
+    'languages.add_hint' => 'Svaki je jezik naveden svojim izvornim nazivom. Kad ga dodate, na njega možete prevoditi stranice i dati mu vlastite izbornike. Jezik označen kao uključen dolazi s Boxletovim riječima za posjetitelje: porukama forme, okvirom za kolačiće, stranicom koja nije pronađena. U svakom drugom jeziku posjetitelji te riječi vide na glavnom jeziku stranice, a na engleskom ako ni on nije uključen.',
+    // D-306: beside a language whose visitor words Boxlet carries (lang/{code}/site.php).
+    'languages.included' => 'uključen',
+    'languages.group_included' => 'Uključeni u Boxlet',
+    'languages.group_other' => 'Ostali jezici',
     'languages.added' => 'Jezik :language je dodan.',
     'languages.exists' => 'Jezik :language već je jedan od jezika ove web-stranice.',
     'languages.unknown' => 'To nije jezik koji ova web-stranica može ponuditi.',

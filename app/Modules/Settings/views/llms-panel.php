@@ -5,7 +5,7 @@ use App\Support\Url;
 /**
  * llms.txt (PLAN.md D-151): on or off, and a way to see it. Required by settings.php.
  *
- * @var array{on: bool, ownersOwn: bool, exists: bool} $llms
+ * @var array{on: bool, ownersOwn: bool, exists: bool, charsetLine: bool} $llms
  * @var string $csrf
  */
 ?>
@@ -32,5 +32,9 @@ use App\Support\Url;
                     <button type="submit" class="button button-secondary"><?= e(t('llms.save')) ?></button>
                 </div>
             </form>
+<?php endif; ?>
+<?php if ($llms['charsetLine']): ?>
+            <p class="hint" data-llms-charset><?= e(t('llms.charset')) ?></p>
+            <p class="hint"><code>charset utf-8;</code></p>
 <?php endif; ?>
         </div>

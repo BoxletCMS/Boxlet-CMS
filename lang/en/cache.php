@@ -12,4 +12,13 @@ return [
     'cache.cleared' => 'The kept pages are cleared.',
     'cache.turned_on' => 'The page cache is on.',
     'cache.turned_off' => 'The page cache is off.',
+    // D-306: which pages are kept, each let go on its own.
+    'cache.list' => 'The pages kept now',
+    'cache.col.page' => 'Page',
+    'cache.col.kept' => 'Kept',
+    'cache.col.actions' => 'Actions',
+    'cache.forget' => 'Remove',
+    'cache.address_unknown' => 'A page kept before its address was noted',
+    'cache.forgotten' => 'The kept copy of :address is removed. The next visitor gets the page made afresh.',
+    'cache.forgotten_one' => 'The kept page is removed. The next visitor gets it made afresh.',
 ];

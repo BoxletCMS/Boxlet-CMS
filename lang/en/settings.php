@@ -43,6 +43,7 @@ return [
     'settings.picture_gone' => 'One of the pictures chosen is no longer in the library, so that field was cleared.',
     'settings.tab.maintenance' => 'Maintenance',
     'settings.tab.ai' => 'AI',
+    'settings.tab.forms' => 'Forms',
     'settings.ai.tabs' => 'AI settings',
     'settings.ai.translation' => 'Translation',
     'settings.ai.access' => 'AI access (MCP)',

@@ -82,6 +82,14 @@ $anchor = 'form-' . $formId;
 <?php endif; ?>
         </div>
 <?php endforeach; ?>
+<?php if ($drawn['turnstile'] !== '' && !\App\Support\Editing::on()): ?>
+        <?php /* Cloudflare Turnstile (D-306): its widget, which adds the field the server checks.
+                 Not in the builder, whose page may load nothing from elsewhere. */ ?>
+        <div class="site-form-turnstile cf-turnstile" data-sitekey="<?= e($drawn['turnstile']) ?>" data-language="<?= e($locale) ?>"></div>
+<?php if ($drawn['turnstile_script']): ?>
+        <script src="<?= e(\App\Modules\Forms\Turnstile::SCRIPT) ?>" async defer></script>
+<?php endif; ?>
+<?php endif; ?>
         <p class="site-form-actions"><button type="submit" class="button"><?= e($settings['submit'] !== '' ? $settings['submit'] : site_t('site.form.send', $locale)) ?></button></p>
     </form>
 <?php endif; ?>

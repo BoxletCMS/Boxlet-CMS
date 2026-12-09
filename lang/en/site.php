@@ -21,6 +21,7 @@ return [
     'site.form.error' => 'Please correct the fields marked below.',
     'site.form.too_many' => 'Too many messages from here in a short time. Please try again later.',
     'site.form.not_sent' => 'Your message could not be sent just now. Please try again in a little while.',
+    'site.form.turnstile' => 'Please confirm you are not a robot, then send the message again.',
     'site.form.optional' => '(optional)',
     'site.form.field_name' => 'Name',
     'site.form.field_email' => 'Email',

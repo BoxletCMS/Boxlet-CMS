@@ -25,7 +25,11 @@ return [
     'languages.add_label' => 'Add a language',
     'languages.add' => 'Add language',
     'languages.choose' => 'Choose a language…',
-    'languages.add_hint' => 'Each language is listed by its own name. Once added, you can translate pages into it and give it its own menus.',
+    'languages.add_hint' => 'Each language is listed by its own name. Once added, you can translate pages into it and give it its own menus. A language marked included comes with Boxlet\'s own words for visitors: a form\'s messages, the cookie box, a page that is not found. In any other language, visitors see those words in your main language, or in English if that one is not included either.',
+    // D-306: beside a language whose visitor words Boxlet carries (lang/{code}/site.php).
+    'languages.included' => 'included',
+    'languages.group_included' => 'Included with Boxlet',
+    'languages.group_other' => 'Other languages',
     'languages.added' => ':language was added.',
     'languages.exists' => ':language is already one of this site\'s languages.',
     'languages.unknown' => 'That is not a language this site can offer.',

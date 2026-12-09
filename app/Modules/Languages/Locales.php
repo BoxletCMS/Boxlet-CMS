@@ -66,6 +66,16 @@ final class Locales
     }
 
     /**
+     * Whether Boxlet carries a visitor's words in this language (D-306): lang/{code}/site.php,
+     * the form's messages, the cookie box, a page that is not found. In any other language
+     * site_t() says them in the main language, else in English.
+     */
+    public static function included(string $code): bool
+    {
+        return preg_match('~^[a-z]{2,3}$~', $code) === 1 && is_file(dirname(__DIR__, 3) . '/lang/' . $code . '/site.php');
+    }
+
+    /**
      * Adds a language, switched on and last in the order, falling back to the primary
      * (D-043). Returns an error message, or null when it was added.
      */

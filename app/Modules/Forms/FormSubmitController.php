@@ -11,6 +11,7 @@ use App\Modules\Admin\Activity;
 use App\Modules\Pages\Page;
 use App\Modules\Pages\PageController;
 use App\Support\ClientIp;
+use App\Support\Secret;
 use App\Support\Url;
 
 /**
@@ -19,7 +20,8 @@ use App\Support\Url;
  * In order: the form must exist; the honeypot must be empty and the form must have been
  * on screen for three seconds (FormToken) — a send failing either is answered exactly as a
  * real one is, so a script learns nothing; one sender may send at most five messages in
- * ten minutes; every field is checked. A refused send draws the page again with the
+ * ten minutes; every field is checked; where the owner switched it on, Cloudflare Turnstile
+ * says the sender is a person (D-306). A refused send draws the page again with the
  * answers kept and each problem beside its field. A send that passes is stored where the
  * form keeps its messages (D-269), the owner is told and the sender answered where the form
  * says so (FormMail), it is sent on to the form's web address where there is one
@@ -72,6 +74,20 @@ final class FormSubmitController
         }
         if ($errors !== []) {
             return $this->again($page, $form['id'], $errors, $old, '', 422);
+        }
+        // Cloudflare Turnstile, where the owner switched it on (D-306): asked only of a send that
+        // passed everything else, so a mistyped field costs no check. Null is Cloudflare not
+        // answering, let through on the checks above (Turnstile's own comment says why).
+        if (Turnstile::siteKey($db, $appKey) !== '') {
+            $human = Turnstile::verify(
+                $this->container->get('turnstile_post'),
+                Secret::open(Turnstile::stored($db)['secret'], $appKey),
+                $request->input(Turnstile::FIELD),
+                ClientIp::of($request, Settings::text($db, 'trusted_proxies')),
+            );
+            if ($human === false) {
+                return $this->again($page, $form['id'], [], $old, site_t('site.form.turnstile', $form['locale']), 422);
+            }
         }
 
         $now = gmdate('Y-m-d H:i:s');

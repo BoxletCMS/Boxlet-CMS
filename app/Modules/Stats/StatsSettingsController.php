@@ -7,6 +7,7 @@ use App\Core\Request;
 use App\Core\Response;
 use App\Core\Settings;
 use App\Modules\Admin\AdminView;
+use App\Support\AdminLang;
 use App\Support\Bytes;
 use App\Support\Url;
 use DateTimeImmutable;
@@ -45,6 +46,7 @@ final class StatsSettingsController
             'stats' => $stats,
             'trustedProxies' => Settings::text($db, 'trusted_proxies'),
             'geo' => $geo,
+            'geoInUse' => $this->inUse(),
             // A database that is part-way down (D-055, D-237): the panel draws how far it got
             // and a Continue, which geo-download.js presses by itself.
             'geoDownload' => GeoDownload::progress($storage),
@@ -136,6 +138,7 @@ final class StatsSettingsController
         if ($error !== UPLOAD_ERR_OK || $temporary === '' || !is_uploaded_file($temporary)) {
             return $this->answer($request, [], t('stats.geo_upload_none'), true);
         }
+        $before = Geo::status($this->storage())['built'] ?? null;
         try {
             Geo::install($this->storage(), $temporary);
         } catch (RuntimeException $e) {
@@ -146,7 +149,7 @@ final class StatsSettingsController
             }
         }
 
-        return $this->answer($request, [], $this->installed());
+        return $this->answer($request, [], $this->installed($before));
     }
 
     /**
@@ -170,13 +173,19 @@ final class StatsSettingsController
     public function cityStep(Request $request, string $locale, array $params): Response
     {
         $kind = GeoDownload::kind($this->storage()) ?? 'city';
+        // The database in use until the last piece replaces it, read only then: opening the
+        // file on every piece would cost the city database's 120 MB a hundred times.
+        $progress = GeoDownload::progress($this->storage());
+        $before = $progress !== null && $progress['total'] - $progress['done'] <= GeoDownload::CHUNK
+            ? (Geo::status($this->storage())['built'] ?? null)
+            : null;
         try {
             $progress = GeoDownload::step($this->storage(), $this->container->get('geo_fetch'));
         } catch (RuntimeException $e) {
             return $this->answer($request, ['phase' => 'error', 'message' => $e->getMessage()], $e->getMessage(), true);
         }
         if ($progress['finished']) {
-            $said = $this->installed();
+            $said = $this->installed($before);
 
             return $this->answer($request, ['phase' => 'installed', 'kind' => $kind, 'message' => $said, 'inUse' => $this->inUse()], $said);
         }
@@ -224,10 +233,34 @@ final class StatsSettingsController
         ];
     }
 
-    /** What a database put in use means, for the one it is: a city one knows more (D-237). */
-    private function installed(): string
+    /**
+     * What a database put in use means, for the one it is: a city one knows more (D-237); and
+     * which one it is, by the day DB-IP built it, saying so when it is the one that was already
+     * in use (D-306): the owner pressed Update, saw the same date, and could not tell.
+     */
+    private function installed(?string $before): string
     {
-        return t((Geo::status($this->storage())['cities'] ?? false) ? 'stats.geo_installed_city' : 'stats.geo_installed');
+        $geo = Geo::status($this->storage());
+        $said = t(($geo['cities'] ?? false) ? 'stats.geo_installed_city' : 'stats.geo_installed');
+        $built = $geo['built'] ?? '';
+        if ($built === '') {
+            return $said;
+        }
+
+        // The same one again: what it means is unchanged, so only that is said.
+        if ($before === $built) {
+            return t('stats.geo_version_same', ['date' => self::day($built)]);
+        }
+
+        return $said . ' ' . t('stats.geo_version', ['date' => self::day($built)]);
+    }
+
+    /** DB-IP's build day, as the admin's language writes a date; as it came if it is not one. */
+    private static function day(string $built): string
+    {
+        $day = DateTimeImmutable::createFromFormat('!Y-m-d', $built);
+
+        return $day === false ? $built : AdminLang::date($day);
     }
 
     /** The panel's sentence for the database in use, as it is drawn. */
@@ -235,7 +268,7 @@ final class StatsSettingsController
     {
         $geo = Geo::status($this->storage());
 
-        return $geo === null ? t('stats.geo_none') : t('stats.geo_in_use', ['date' => $geo['built']]) . ' ' . t($geo['cities'] ? 'stats.geo_kind_city' : 'stats.geo_kind_country');
+        return $geo === null ? t('stats.geo_none') : t('stats.geo_in_use', ['date' => self::day($geo['built'])]) . ' ' . t($geo['cities'] ? 'stats.geo_kind_city' : 'stats.geo_kind_country');
     }
 
     /**
